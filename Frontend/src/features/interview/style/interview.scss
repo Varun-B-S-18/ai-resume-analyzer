@@ -148,7 +148,41 @@ $font-stack:
   }
 }
 
-// Reusable buttons (Download Resume, etc.)
+// Reusable buttons (Download Report, etc.)
+.download-report-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .button {
+    width: 100%;
+  }
+}
+
+.download-report-error {
+  margin: 0;
+  font-size: 12.5px;
+  color: $severity-high;
+  line-height: 1.4;
+}
+
+.btn-spinner {
+  width: 14px;
+  height: 14px;
+  margin-right: 0.55rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: report-btn-spin 0.7s linear infinite;
+  flex: 0 0 auto;
+}
+
+@keyframes report-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .button {
   font-family: inherit;
   font-size: 14px;
@@ -164,6 +198,11 @@ $font-stack:
 
   &:hover {
     opacity: 0.9;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.75;
   }
 }
 

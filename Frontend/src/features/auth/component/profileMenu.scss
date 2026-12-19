@@ -1,0 +1,196 @@
+$bg-page: #05070d;
+$bg-card: #0c1018;
+$bg-panel-inset: #10141d;
+$border-subtle: #1e2431;
+$border-card: #232938;
+
+$text-primary: #f5f6fa;
+$text-secondary: #9aa1b1;
+
+$pink: #ec1560;
+$purple: #9b3ff2;
+$danger: #ff4d6d;
+
+.authenticated-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: $bg-page;
+  display: flex;
+  flex-direction: column;
+
+  > .interview-plan-page,
+  > .interview-page {
+    min-height: auto;
+    flex: 1;
+  }
+}
+
+.app-topbar {
+  width: 100%;
+  background: $bg-page;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 14px clamp(14px, 3vw, 28px) 0;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 50;
+}
+
+.profile-menu {
+  position: relative;
+
+  &__trigger {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: $bg-card;
+    border: 1px solid $border-card;
+    color: $text-primary;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &:hover,
+    &--open {
+      border-color: $pink;
+      background: $bg-panel-inset;
+      box-shadow: 0 0 0 3px rgba($pink, 0.15);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: $pink;
+      box-shadow: 0 0 0 3px rgba($pink, 0.25);
+    }
+  }
+
+  &__trigger-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 240px;
+    max-width: 300px;
+    background: $bg-card;
+    border: 1px solid $border-card;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    z-index: 100;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 6px 10px;
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, $pink, $purple);
+
+    &--img {
+      object-fit: cover;
+      background: $bg-panel-inset;
+    }
+  }
+
+  &__meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__email {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: $text-secondary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__divider {
+    height: 1px;
+    background: $border-subtle;
+    margin: 2px 0 6px;
+  }
+
+  &__item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: $text-primary;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+
+    &--danger {
+      color: $danger;
+
+      &:hover {
+        background: rgba($danger, 0.12);
+      }
+    }
+  }
+}
+
+.auth-loading-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg-page;
+  color: $text-primary;
+
+  h1 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+}

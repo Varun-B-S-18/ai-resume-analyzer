@@ -4,14 +4,33 @@ const cors = require("cors");
 
 const app = express();
 
-app.use(express.json());
-app.use(cookieParser());
+const getAllowedOrigins = () => {
+  const envOrigins = process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(",")
+        .map((url) => url.trim().replace(/\/$/, ""))
+        .filter(Boolean)
+    : [];
+
+  return [...new Set(["http://localhost:5173", ...envOrigins])];
+};
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin) {
+        return callback(null, true);
+      }
+      const normalizedOrigin = origin.replace(/\/$/, "");
+      if (getAllowedOrigins().includes(normalizedOrigin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
     credentials: true,
   }),
 );
+app.use(express.json());
+app.use(cookieParser());
 // require all the routes here
 const authRouter = require("./routes/auth.routes");
 const interviewRouter = require("./routes/interview.routes");

@@ -18,6 +18,13 @@ authRouter.post("/register", authController.registerUserController);
 authRouter.post("/login", authController.loginUserController);
 
 /**
+ * @route POST /api/auth/google
+ * @description authenticate or register user with a verified Google ID token
+ * @access Public
+ */
+authRouter.post("/google", authController.googleAuthController);
+
+/**
  * @route GET /api/auth/logout
  * @description clear token from the user cookie and add the token in blacklist
  * @access Public

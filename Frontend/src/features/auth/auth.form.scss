@@ -1,39 +1,318 @@
-main {
+$bg-page: #05070d;
+$bg-card: #0c1018;
+$bg-input: #10141d;
+$bg-input-hover: #171c28;
+$border-subtle: #1e2431;
+$border-card: #232938;
+$border-hover: #343c50;
+
+$text-primary: #f5f6fa;
+$text-secondary: #9aa1b1;
+$text-placeholder: #5c6274;
+
+$pink: #ec1560;
+$purple: #9b3ff2;
+$danger: #ff4d6d;
+
+$radius-lg: 20px;
+$radius-md: 12px;
+
+$font-stack:
+  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+  sans-serif;
+
+.auth-page {
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  background: $bg-page;
+  color: $text-primary;
+  font-family: $font-stack;
 
   .form-container {
-    min-width: 350px;
+    width: 100%;
+    max-width: 440px;
+    background: $bg-card;
+    border: 1px solid $border-card;
+    border-radius: $radius-lg;
+    padding: 36px 32px;
+    box-sizing: border-box;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 20px;
+
+    @media (max-width: 480px) {
+      padding: 28px 20px;
+      border-radius: 16px;
+    }
+  }
+
+  .auth-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: $text-primary;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: $text-secondary;
+      line-height: 1.45;
+    }
   }
 
   form {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 16px;
   }
 
   .input-group {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 6px;
+
+    label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: $text-primary;
+      letter-spacing: 0.01em;
+    }
 
     input {
-      border: none;
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      box-sizing: border-box;
+      border-radius: $radius-md;
+      border: 1px solid $border-subtle;
+      background: $bg-input;
+      color: $text-primary;
+      font-family: inherit;
+      font-size: 14.5px;
       outline: none;
-      padding-inline: 1rem;
-      padding-block: 0.75rem;
-      border-radius: 0.75rem;
+      transition:
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        box-shadow 0.15s ease;
+
+      &::placeholder {
+        color: $text-placeholder;
+      }
+
+      &:hover {
+        border-color: $border-hover;
+      }
+
+      &:focus {
+        border-color: $pink;
+        background: $bg-input-hover;
+        box-shadow: 0 0 0 3px rgba($pink, 0.15);
+      }
+
+      // Keep browser autofill dark instead of painting white/yellow backgrounds
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus,
+      &:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 1000px $bg-input inset;
+        -webkit-text-fill-color: $text-primary;
+        caret-color: $text-primary;
+        border-color: $border-subtle;
+        transition: background-color 5000s ease-in-out 0s;
+      }
     }
   }
 
-  a {
-    color: #e1034d;
-    text-decoration: none;
+  .auth-submit-btn {
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+    padding: 0 18px;
+    border: none;
+    border-radius: $radius-md;
+    background: linear-gradient(135deg, $pink, $purple);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &:hover {
+      opacity: 0.94;
+      box-shadow: 0 8px 24px rgba($pink, 0.28);
+    }
+
+    &:active {
+      transform: scale(0.985);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($pink, 0.35);
+    }
+  }
+
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: $text-secondary;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: $border-subtle;
+    }
+  }
+
+  .auth-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba($danger, 0.1);
+    border: 1px solid rgba($danger, 0.3);
+    color: $danger;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .google-auth-wrapper {
+    position: relative;
+    width: 100%;
+    height: 46px;
+    border-radius: $radius-md;
+
+    &:not(.google-auth-wrapper--loading):hover .google-auth-btn {
+      background: $bg-input-hover;
+      border-color: $border-hover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    &:not(.google-auth-wrapper--loading):active .google-auth-btn {
+      transform: scale(0.99);
+    }
+  }
+
+  .google-auth-btn {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border-radius: $radius-md;
+    border: 1px solid $border-card;
+    background: $bg-input;
+    color: $text-primary;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.15s ease;
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.85;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: $pink;
+      box-shadow: 0 0 0 3px rgba($pink, 0.2);
+    }
+  }
+
+  .google-auth-spinner {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 2px solid rgba($text-primary, 0.25);
+    border-top-color: $pink;
+    animation: google-auth-spin 0.7s linear infinite;
+    flex: 0 0 auto;
+  }
+
+  @keyframes google-auth-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .google-auth-logo {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    display: block;
+  }
+
+  // Real Google Identity Services button overlaid cleanly for native account selection
+  .google-auth-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.0001;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-md;
+    cursor: pointer;
+
+    > div,
+    iframe {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+
+  .auth-switch {
+    margin: 2px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: $text-secondary;
+
+    a {
+      margin-left: 6px;
+      color: $pink;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: #ff3d78;
+        text-decoration: underline;
+      }
+    }
   }
 }
