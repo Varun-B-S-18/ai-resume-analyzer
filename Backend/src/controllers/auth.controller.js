@@ -6,7 +6,8 @@ const tokenBlacklistModel = require("../models/blacklist.model");
 
 const googleClient = new OAuth2Client();
 
-const isProduction = process.env.NODE_ENV === "production";
+const isProduction =
+  process.env.NODE_ENV === "production" || Boolean(process.env.RENDER);
 const cookieOptions = {
   httpOnly: true,
   secure: isProduction,
